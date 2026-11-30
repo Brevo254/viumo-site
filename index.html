@@ -259,13 +259,113 @@
   @media (max-width:1000px){ .masonry{ column-count:3; } }
   @media (max-width:680px){ .masonry{ column-count:2; column-gap:0.7rem; } .masonry > *{ margin-bottom:0.7rem; } }
 
-  .shot-card{
-    border-radius:22px; overflow:hidden; position:relative;
-    border:1px solid var(--card-border);
-    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  /* ───────── APP SCREENSHOT SHOWCASE ───────── */
+  .screenshots-intro{
+    max-width:680px;
+    margin:0 auto 2.5rem;
+    text-align:center;
+    color:var(--text-dim);
+    font-size:0.96rem;
+    line-height:1.75;
   }
-  .shot-card:hover{ transform:translateY(-6px); box-shadow:0 20px 40px -14px rgba(229,9,20,0.35); }
-  .shot-card img{ width:100%; }
+
+  .screenshots-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:1.25rem;
+    align-items:stretch;
+  }
+
+  .shot-card{
+    min-width:0;
+    overflow:hidden;
+    border-radius:22px;
+    border:1px solid var(--card-border);
+    background:linear-gradient(155deg,rgba(255,255,255,0.065),rgba(255,255,255,0.018));
+    transition:transform 0.28s ease,border-color 0.28s ease,box-shadow 0.28s ease;
+  }
+  .shot-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(229,9,20,0.42);
+    box-shadow:0 20px 42px -18px rgba(229,9,20,0.32);
+  }
+  .shot-media{
+    width:100%;
+    aspect-ratio:4 / 5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 50% 35%,rgba(255,255,255,0.055),transparent 72%),#080808;
+    border-bottom:1px solid var(--card-border);
+  }
+  .shot-media img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+    border-radius:10px;
+  }
+  .shot-copy{ padding:1rem 1.1rem 1.15rem; }
+  .shot-kicker{
+    display:block;
+    color:var(--viumo-red);
+    font-size:0.65rem;
+    font-weight:800;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    margin-bottom:0.35rem;
+  }
+  .shot-copy h3{ font-size:1rem; font-weight:800; margin-bottom:0.3rem; }
+  .shot-copy p{ color:var(--text-dim); font-size:0.79rem; line-height:1.55; }
+
+  .player-feature{
+    grid-column:span 2;
+    display:grid;
+    grid-template-columns:minmax(0,0.78fr) minmax(0,1.22fr);
+    align-items:center;
+    gap:1.5rem;
+    padding:1.5rem;
+    border-color:rgba(229,9,20,0.25);
+    background:radial-gradient(ellipse at 85% 50%,rgba(229,9,20,0.12),transparent 58%),linear-gradient(145deg,#171719,#0b0b0c);
+  }
+  .player-feature .shot-media{
+    aspect-ratio:16 / 9;
+    min-height:230px;
+    padding:10px;
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:15px;
+    background:#000;
+  }
+  .player-feature .shot-media img{ border-radius:8px; }
+  .player-feature .shot-copy{ padding:0.6rem; }
+  .player-feature .shot-copy h3{ font-size:clamp(1.35rem,2.2vw,1.9rem); margin-bottom:0.6rem; }
+  .player-feature .shot-copy p{ font-size:0.9rem; max-width:340px; }
+  .player-feature .shot-kicker{ font-size:0.7rem; }
+
+  @media (max-width:980px){
+    .screenshots-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .player-feature{ grid-column:span 2; }
+  }
+  @media (max-width:620px){
+    .screenshots-grid{ grid-template-columns:1fr 1fr; gap:0.75rem; }
+    .shot-card{ border-radius:16px; }
+    .shot-media{ aspect-ratio:3 / 4; padding:7px; }
+    .shot-copy{ padding:0.8rem; }
+    .shot-copy h3{ font-size:0.86rem; }
+    .shot-copy p{ font-size:0.7rem; }
+    .player-feature{
+      grid-column:span 2;
+      grid-template-columns:1fr;
+      gap:0.75rem;
+      padding:0.85rem;
+    }
+    .player-feature .shot-copy{ padding:0.4rem 0.35rem 0.6rem; }
+    .player-feature .shot-media{ min-height:170px; }
+    .player-feature .shot-copy h3{ font-size:1.35rem; }
+  }
   
   /* ───────── POSTER SHOWCASE (TMDB artwork) ───────── */
 .poster-card{
@@ -527,16 +627,47 @@
   <section id="screenshots">
     <div class="container">
       <div class="section-title">
-        <span class="eyebrow">See it in action</span>
+        <span class="eyebrow">A closer look</span>
         <h2>Inside The App</h2>
       </div>
-      <div class="masonry" id="shotGallery">
-        <div class="shot-card"><img loading="lazy" src="https://www.dropbox.com/scl/fi/c1bwbo9rbf2bh08q1l61f/Screenshot_20261130-104305.jpg?rlkey=na4njo3x1zh5ws1daj1vvefo9&st=d9oornjv&dl=1" alt="Viumo home screen"></div>
-        <div class="shot-card"><img loading="lazy" src="https://www.dropbox.com/scl/fi/xy9tu98inhgrmxt6r405m/details.jpeg?rlkey=7qnweq0w2aqhsop7eg8oxe2q9&e=1&st=uuo2slzg&dl=1" alt="Movie detail interface"></div>
-        <div class="shot-card"><img loading="lazy" src="https://www.dropbox.com/scl/fi/bt4h0atgt51eevz3jibm0/Screenshot_20261130-104415.jpg?rlkey=4af0tgc2vxzzogbx77e3lsd1a&st=1uedmd26&dl=1" alt="Series browsing"></div>
-        <div class="shot-card"><img loading="lazy" src="https://www.dropbox.com/scl/fi/lf0iz8ttyy6nl9a5vkc21/Screenshot_20261130-104514.jpg?rlkey=64ouaj3kyx955fd3y28pua9il&st=ltsuhhfw&dl=1" alt="Player controls"></div>
-        <div class="shot-card"><img loading="lazy" src="https://www.dropbox.com/scl/fi/vuu7o1x9u8d9o4e5hgxue/splashScreen.jpeg?rlkey=40szxtwkmd1jb5qvnp3hfumll&st=oonfkccu&dl=1" alt="Splash screen"></div>
-        <div class="shot-card"><img loading="lazy" src="https://www.dropbox.com/scl/fi/ojg2r13yefryhmjsacw1h/profile.jpeg?rlkey=oaboaawlwqwjoqzfiw6mr9ukn&st=8bbn32v8&dl=1" alt="Profile section"></div>
+      <p class="screenshots-intro">A simple, focused interface for discovering what to watch, exploring titles and settling in to enjoy the show. Take a look around VIUMO.</p>
+
+      <div class="screenshots-grid" id="shotGallery">
+        <article class="shot-card player-feature">
+          <div class="shot-copy">
+            <span class="shot-kicker">01 · The viewing experience</span>
+            <h3>Immersive Video Player</h3>
+            <p>Settle into playback with an interface designed to keep the focus on what you're watching.</p>
+          </div>
+          <div class="shot-media">
+            <img loading="lazy" src="https://www.dropbox.com/scl/fi/lf0iz8ttyy6nl9a5vkc21/Screenshot_20261130-104514.jpg?rlkey=64ouaj3kyx955fd3y28pua9il&st=ltsuhhfw&dl=1" alt="VIUMO video player and playback controls">
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media"><img loading="lazy" src="https://www.dropbox.com/scl/fi/c1bwbo9rbf2bh08q1l61f/Screenshot_20261130-104305.jpg?rlkey=na4njo3x1zh5ws1daj1vvefo9&st=d9oornjv&dl=1" alt="VIUMO home screen and content discovery"></div>
+          <div class="shot-copy"><span class="shot-kicker">02 · Discover</span><h3>Home</h3><p>Find something worth watching.</p></div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media"><img loading="lazy" src="https://www.dropbox.com/scl/fi/xy9tu98inhgrmxt6r405m/details.jpeg?rlkey=7qnweq0w2aqhsop7eg8oxe2q9&e=1&st=uuo2slzg&dl=1" alt="VIUMO movie and title details interface"></div>
+          <div class="shot-copy"><span class="shot-kicker">03 · Explore titles</span><h3>Movie Details</h3><p>Get to know a title before you press play.</p></div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media"><img loading="lazy" src="https://www.dropbox.com/scl/fi/bt4h0atgt51eevz3jibm0/Screenshot_20261130-104415.jpg?rlkey=4af0tgc2vxzzogbx77e3lsd1a&st=1uedmd26&dl=1" alt="VIUMO series browsing and episode discovery"></div>
+          <div class="shot-copy"><span class="shot-kicker">04 · Keep exploring</span><h3>Series & Episodes</h3><p>Browse series and find your next episode.</p></div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media"><img loading="lazy" src="https://www.dropbox.com/scl/fi/ojg2r13yefryhmjsacw1h/profile.jpeg?rlkey=oaboaawlwqwjoqzfiw6mr9ukn&st=8bbn32v8&dl=1" alt="VIUMO profile and account section"></div>
+          <div class="shot-copy"><span class="shot-kicker">05 · Your space</span><h3>Your Profile</h3><p>Access your account and personal app options.</p></div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-media"><img loading="lazy" src="https://www.dropbox.com/scl/fi/vuu7o1x9u8d9o4e5hgxue/splashScreen.jpeg?rlkey=40szxtwkmd1jb5qvnp3hfumll&st=oonfkccu&dl=1" alt="VIUMO splash screen and visual identity"></div>
+          <div class="shot-copy"><span class="shot-kicker">06 · The experience</span><h3>Made for VIUMO</h3><p>A clean introduction to the VIUMO experience.</p></div>
+        </article>
       </div>
     </div>
   </section>
@@ -607,7 +738,7 @@
         <div class="glass feature-card">
           <div class="feature-icon"><i class="fas fa-bolt"></i></div>
           <h3>Fast Streaming</h3>
-          <p>Lightweight playback experience with adaptive quality options.</p>
+          <p>A lightweight playback experience with adaptive quality options.</p>
         </div>
         <div class="glass feature-card">
           <div class="feature-icon"><i class="fas fa-palette"></i></div>
@@ -632,7 +763,7 @@
         </div>
         <div class="glass highlight-item">
           <i class="fas fa-closed-captioning"></i>
-          <div><strong>Subtitles</strong><span>Subtitle support for compatible titles and streams..</span></div>
+          <div><strong>Subtitles</strong><span>Subtitle support for compatible titles and streams.</span></div>
         </div>
         <div class="glass highlight-item">
           <i class="fas fa-expand"></i>
@@ -803,7 +934,7 @@
           <img
             src="${p.image}"
             alt=""
-            loading="lazy"
+            loading="eager"
             decoding="async"
           >
         </div>
