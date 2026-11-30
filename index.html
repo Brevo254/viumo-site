@@ -24,7 +24,7 @@
   "name": "Viumo",
   "operatingSystem": "ANDROID",
   "applicationCategory": "EntertainmentApplication",
-  "softwareVersion": "1.1.3",
+  "softwareVersion": "1.1.8",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "description": "Viumo is a lightweight Android streaming app for movies, TV shows, series, anime, and Nollywood content, with TV casting via Viumo Cast.",
   "brand": { "@type": "Brand", "name": "OMNIVUE" }
@@ -266,39 +266,127 @@
   }
   .shot-card:hover{ transform:translateY(-6px); box-shadow:0 20px 40px -14px rgba(229,9,20,0.35); }
   .shot-card img{ width:100%; }
+  
+  /* ───────── POSTER SHOWCASE (TMDB artwork) ───────── */
+.poster-card{
+  border-radius:18px;
+  overflow:hidden;
+  position:relative;
+  aspect-ratio:2/3;
+  border:1px solid var(--card-border);
+  background:#111;
+  isolation:isolate;
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-  /* ───────── POSTER (generative, genre showcase) ───────── */
-  .poster-card{
-    border-radius:18px; overflow:hidden; position:relative;
-    aspect-ratio:2/3;
-    border:1px solid var(--card-border);
-    transition:transform 0.25s ease, box-shadow 0.25s ease;
-    display:flex; flex-direction:column; justify-content:flex-end;
-  }
-  .poster-card:hover{ transform:translateY(-6px) scale(1.015); box-shadow:0 22px 42px -14px rgba(0,0,0,0.6); }
-  .poster-card .grain{ position:absolute; inset:0; background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.10), transparent 55%); }
-  .poster-card .genre-chip{
-    position:absolute; top:10px; left:10px;
-    background:rgba(0,0,0,0.55); backdrop-filter:blur(4px);
-    font-size:0.62rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
-    padding:4px 9px; border-radius:20px; border:1px solid rgba(255,255,255,0.15);
-  }
-  .poster-card .rating-chip{
-    position:absolute; top:10px; right:10px;
-    background:rgba(0,0,0,0.55); backdrop-filter:blur(4px);
-    font-size:0.68rem; font-weight:700; color:var(--cinema-gold);
-    padding:4px 8px; border-radius:20px; border:1px solid rgba(255,255,255,0.15);
-    display:flex; align-items:center; gap:4px;
-  }
-  .poster-card .icon-mark{ position:absolute; top:44%; left:50%; transform:translate(-50%,-50%); font-size:2.1rem; color:rgba(255,255,255,0.18); }
-  .poster-card .poster-info{ position:relative; padding:14px 12px; background:linear-gradient(0deg, rgba(0,0,0,0.85), transparent); }
-  .poster-card .poster-info strong{ display:block; font-size:0.92rem; font-weight:800; }
-  .poster-card .poster-info span{ font-size:0.7rem; color:var(--text-dim); }
+.poster-card:hover{
+  transform:translateY(-7px) scale(1.015);
+  box-shadow:0 22px 42px -14px rgba(229,9,20,0.35);
+}
 
-  .poster-note{
-    text-align:center; color:var(--text-dimmer); font-size:0.78rem;
-    margin-top:1.6rem; font-style:italic;
-  }
+.poster-card > img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 0.5s ease;
+}
+
+.poster-card:hover > img{
+  transform:scale(1.045);
+}
+
+.poster-card::after{
+  content:'';
+  position:absolute;
+  inset:35% 0 0;
+  background:linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0,0,0,0.25) 30%,
+    rgba(0,0,0,0.92) 100%
+  );
+  z-index:1;
+  pointer-events:none;
+}
+
+.poster-card .genre-chip{
+  position:absolute;
+  top:11px;
+  left:11px;
+  z-index:2;
+  background:rgba(0,0,0,0.68);
+  backdrop-filter:blur(8px);
+  font-size:0.62rem;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:5px 10px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.16);
+}
+
+.poster-card .poster-info{
+  position:absolute;
+  z-index:2;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:18px 13px 14px;
+}
+
+.poster-card .poster-info strong{
+  display:block;
+  font-size:0.92rem;
+  font-weight:800;
+  line-height:1.3;
+  text-shadow:0 2px 8px rgba(0,0,0,0.8);
+}
+
+.poster-card .poster-info span{
+  display:block;
+  font-size:0.7rem;
+  color:rgba(255,255,255,0.7);
+  margin-top:4px;
+}
+
+.mini-poster{
+  width:100%;
+  aspect-ratio:2/3;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.08);
+  position:relative;
+  overflow:hidden;
+  flex-shrink:0;
+  background:#111;
+}
+
+.mini-poster img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.tmdb-attribution{
+  max-width:760px;
+  margin:2rem auto 0;
+  text-align:center;
+  color:var(--text-dimmer);
+  font-size:0.76rem;
+  line-height:1.8;
+}
+
+.tmdb-attribution a{
+  color:#fff;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+.tmdb-attribution a:hover{
+  color:var(--viumo-red);
+}
 
   /* ───────── CAST SPOTLIGHT ───────── */
   .cast-section{
@@ -462,7 +550,18 @@
         <p>From Nollywood epics to anime marathons — Viumo's catalog spans it all.</p>
       </div>
       <div class="masonry" id="posterGrid"></div>
-      <p class="poster-note">Poster art shown here is illustrative — swap in real in-app artwork any time.</p>
+
+    <div class="tmdb-attribution">
+      <p>
+        Movie and television artwork is provided by
+        <a href="https://www.themoviedb.org/"
+           target="_blank"
+           rel="noopener noreferrer">The Movie Database (TMDB)</a>.
+      </p>
+      <p>
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </p>
+    </div>
     </div>
   </section>
 
@@ -508,7 +607,7 @@
         <div class="glass feature-card">
           <div class="feature-icon"><i class="fas fa-bolt"></i></div>
           <h3>Fast Streaming</h3>
-          <p>Lightweight engine, adaptive quality, and zero buffering zones.</p>
+          <p>Lightweight playback experience with adaptive quality options.</p>
         </div>
         <div class="glass feature-card">
           <div class="feature-icon"><i class="fas fa-palette"></i></div>
@@ -533,7 +632,7 @@
         </div>
         <div class="glass highlight-item">
           <i class="fas fa-closed-captioning"></i>
-          <div><strong>Subtitles</strong><span>Subtitles available for all online viewers.</span></div>
+          <div><strong>Subtitles</strong><span>Subtitle support for compatible titles and streams..</span></div>
         </div>
         <div class="glass highlight-item">
           <i class="fas fa-expand"></i>
@@ -592,58 +691,143 @@
 </footer>
 
 <script>
+
 (function(){
 
-  /* ── poster data (generative — swap gradient/icon for a real image url later) ── */
+  /* ── TMDB poster collection ── */
   const posters = [
-    {t:"Nairobi Nights",   g:"Nollywood",    icon:"fa-city",          c1:"#3a0a0a", c2:"#0a0a0a", rating:"4.7"},
-    {t:"Neon Ronin",       g:"Anime",        icon:"fa-bolt",          c1:"#2b0a3d", c2:"#0a0a0a", rating:"4.9"},
-    {t:"The Silent Hour",  g:"Thriller",     icon:"fa-user-secret",   c1:"#0a1a2e", c2:"#0a0a0a", rating:"4.6"},
-    {t:"Echoes of Titan",  g:"Sci-Fi",       icon:"fa-satellite-dish",c1:"#0a1a2e", c2:"#000000", rating:"4.8"},
-    {t:"Where Rivers Meet",g:"Drama",        icon:"fa-water",         c1:"#0a2e1f", c2:"#0a0a0a", rating:"4.5"},
-    {t:"Crimson Protocol", g:"Action",       icon:"fa-fire",          c1:"#3a0a0a", c2:"#000000", rating:"4.7"},
-    {t:"Two Seasons",      g:"Romance",      icon:"fa-heart",         c1:"#3d0a20", c2:"#0a0a0a", rating:"4.4"},
-    {t:"Wild Kilimanjaro", g:"Documentary",  icon:"fa-mountain-sun",  c1:"#3d2a0a", c2:"#0a0a0a", rating:"4.9"},
-    {t:"Ashfall Academy",  g:"Anime",        icon:"fa-dragon",        c1:"#2b0a3d", c2:"#000000", rating:"4.8"},
-    {t:"City of Gold",     g:"Nollywood",    icon:"fa-coins",         c1:"#3d2a0a", c2:"#0a0a0a", rating:"4.6"},
-    {t:"Glass Kingdom",    g:"Drama",        icon:"fa-chess-king",    c1:"#0a2e1f", c2:"#000000", rating:"4.5"},
-    {t:"Last Transmission",g:"Sci-Fi",       icon:"fa-satellite",     c1:"#0a1a2e", c2:"#0a0a0a", rating:"4.7"}
+    {
+      t: "Dune: Part Two",
+      g: "Movie",
+      image: "https://media.themoviedb.org/t/p/w220_and_h330_face/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg"
+    },
+    {
+      t: "Spider-Man: Across the Spider-Verse",
+      g: "Animation",
+      image: "https://media.themoviedb.org/t/p/w220_and_h330_face/jN1tz3Z10gUOdb11iPwQd6JBlms.jpg"
+    },
+    {
+      t: "John Wick: Chapter 4",
+      g: "Movie",
+      image: "https://media.themoviedb.org/t/p/w220_and_h330_face/vppo7eOOkkjoSoBSglYIxLDB0dJ.jpg"
+    },
+    {
+      t: "The Batman",
+      g: "Movie",
+      image: "https://media.themoviedb.org/t/p/w300_and_h450_face/74xTEgt7R36Fpooo50r9T25onhq.jpg"
+    },
+    {
+      t: "Stranger Things",
+      g: "Series",
+      image: "https://media.themoviedb.org/t/p/w300_and_h450_face/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg"
+    },
+    {
+      t: "The Last of Us",
+      g: "Series",
+      image: "https://media.themoviedb.org/t/p/w220_and_h330_face/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg"
+    },
+    {
+      t: "Wednesday",
+      g: "Series",
+      image: "https://media.themoviedb.org/t/p/w220_and_h330_face/36xXlhEpQqVVPuiZhfoQuaY4OlA.jpg"
+    },
+    {
+      t: "Demon Slayer",
+      g: "Anime",
+      image: "https://media.themoviedb.org/t/p/w220_and_h330_face/s9d8RTT2g5r1KaONvob8RikttSg.jpg"
+    },
+    {
+      t: "Jujutsu Kaisen",
+      g: "Anime",
+      image: "https://media.themoviedb.org/t/p/w220_and_h330_face/dG6H80X9zF3nA7NiOAs3gmxO6mc.jpg"
+    },
+    {
+      t: "Solo Leveling",
+      g: "Anime",
+      image: "https://media.themoviedb.org/t/p/w300_and_h450_face/geCRueV3ElhRTr0xtJuEWJt6dJ1.jpg"
+    },
+    {
+      t: "The Black Book",
+      g: "Nollywood",
+      image: "https://media.themoviedb.org/t/p/w300_and_h450_face/kn28W24slBLyGr8ZIZnxNE5YZrY.jpg"
+    },
+    {
+      t: "A Sunday Affair",
+      g: "Nollywood",
+      image: "https://media.themoviedb.org/t/p/w300_and_h450_face/AvpZ3pBQiX3UNHQIh39G3IR7u93.jpg"
+    }
   ];
 
+  /* ── poster showcase cards ── */
   function posterCardHTML(p){
-    return `<div class="poster-card" style="background:linear-gradient(150deg, ${p.c1}, ${p.c2})">
-      <div class="grain"></div>
-      <span class="genre-chip">${p.g}</span>
-      <span class="rating-chip"><i class="fas fa-star"></i> ${p.rating}</span>
-      <i class="fas ${p.icon} icon-mark"></i>
-      <div class="poster-info"><strong>${p.t}</strong><span>${p.g}</span></div>
-    </div>`;
+    return `
+      <article class="poster-card">
+        <img
+          src="${p.image}"
+          alt="${p.t} poster"
+          loading="lazy"
+          decoding="async"
+        >
+        <span class="genre-chip">${p.g}</span>
+        <div class="poster-info">
+          <strong>${p.t}</strong>
+          <span>${p.g}</span>
+        </div>
+      </article>
+    `;
   }
 
   const grid = document.getElementById('posterGrid');
-  if(grid){ grid.innerHTML = posters.map(posterCardHTML).join(''); }
+
+  if(grid){
+    grid.innerHTML = posters.map(posterCardHTML).join('');
+  }
 
   /* ── hero poster wall (ambient, duplicated for seamless vertical loop) ── */
   const wall = document.getElementById('posterWall');
+
   if(wall){
     const cols = 5;
     const dirs = ['up','down','up','down','up'];
     let html = '';
-    for(let c=0;c<cols;c++){
-      const set = [...posters].sort(()=>Math.random()-0.5).slice(0,6);
+
+    for(let c = 0; c < cols; c++){
+      const set = [...posters]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 6);
+
       const doubled = set.concat(set);
-      const items = doubled.map(p=>`<div class="mini-poster" style="background:linear-gradient(150deg, ${p.c1}, ${p.c2})"><i class="fas ${p.icon}"></i></div>`).join('');
-      html += `<div class="poster-col ${dirs[c]}"><div class="poster-track">${items}</div></div>`;
+
+      const items = doubled.map(p => `
+        <div class="mini-poster">
+          <img
+            src="${p.image}"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      `).join('');
+
+      html += `
+        <div class="poster-col ${dirs[c]}">
+          <div class="poster-track">${items}</div>
+        </div>
+      `;
     }
+
     wall.innerHTML = html;
   }
 
   /* ── nav solidify on scroll ── */
   const nav = document.getElementById('nav');
-  window.addEventListener('scroll', ()=>{
-    if(window.scrollY > 40) nav.classList.add('scrolled');
-    else nav.classList.remove('scrolled');
-  });
+
+  if(nav){
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY > 40) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+  }
 
   /* ── toast ── */
   function showToast(msg){
@@ -658,7 +842,7 @@
     const apkUrl = "https://pub-655df1fb02cc4bedbf3c5c50e396886c.r2.dev/app-release.apk";
     showToast("Downloading Viumo APK");
     const a = document.createElement("a");
-    a.href = apkUrl; a.download = "Viumo-APK-1.1.3.apk";
+    a.href = apkUrl; a.download = "Viumo-APK-1.1.8.apk";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }
 
