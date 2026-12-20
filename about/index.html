@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F161B">
+  <meta name="description" content="Learn about VIUMO — an entertainment discovery and media organisation platform for exploring movies and series, organising your watchlist, tracking viewing progress and accessing integrated entertainment features.">
+  <title>About VIUMO | Discover. Explore. Experience.</title>
+  <link rel="canonical" href="https://brevo254.github.io/viumo-site/about/">
+  <style>
+    :root {
+      --bg: #0F161B;
+      --surface: #141B20;
+      --surface-2: #192229;
+      --nav: #080F13;
+      --text: #F3F6F8;
+      --muted: #AAB6BE;
+      --accent: #FF3B30;
+      --line: rgba(255,255,255,.09);
+      --width: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8,15,19,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      width: min(var(--width), calc(100% - 40px));
+      margin: auto; min-height: 72px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      color: var(--text); text-decoration: none; font-size: 1.35rem;
+      font-weight: 850; letter-spacing: .11em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .92rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 7px; }
+    .container { width: min(var(--width), calc(100% - 40px)); margin: auto; }
+    .hero { padding: 94px 0 72px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      color: var(--accent); text-transform: uppercase; letter-spacing: .18em;
+      font-size: .76rem; font-weight: 800;
+    }
+    h1 {
+      max-width: 850px; margin: 18px 0 20px;
+      font-size: clamp(2.6rem, 7vw, 5.3rem); line-height: 1.04;
+      letter-spacing: -.055em;
+    }
+    h1 .accent { color: var(--accent); }
+    .hero-copy {
+      max-width: 720px; color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+    }
+    .hero-note {
+      margin-top: 32px; display: inline-flex; gap: 10px; align-items: center;
+      color: var(--muted); font-size: .9rem;
+    }
+    .hero-note::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 16px rgba(255,59,48,.65);
+    }
+    main { padding: 68px 0 90px; }
+    .content-grid {
+      display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(240px, .8fr);
+      gap: 56px; align-items: start;
+    }
+    article section { margin: 0 0 48px; }
+    h2 {
+      margin: 0 0 16px; font-size: clamp(1.45rem, 3vw, 2rem);
+      letter-spacing: -.025em; line-height: 1.2;
+    }
+    p { margin: 0 0 16px; color: var(--muted); }
+    strong { color: var(--text); font-weight: 700; }
+    .feature-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
+    .feature-list li {
+      padding: 17px 18px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 14px;
+    }
+    .feature-list strong { display: block; margin-bottom: 3px; }
+    .feature-list span { color: var(--muted); font-size: .94rem; }
+    aside {
+      position: sticky; top: 104px; padding: 24px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    }
+    aside h3 { margin: 0 0 12px; font-size: 1.05rem; }
+    aside p { font-size: .92rem; }
+    .side-links { display: grid; gap: 11px; margin-top: 20px; }
+    .side-links a { color: var(--text); text-decoration: none; font-size: .92rem; }
+    .side-links a:hover { color: var(--accent); }
+    .disclosure {
+      margin-top: 22px; padding: 22px 24px;
+      border-left: 3px solid var(--accent); background: var(--surface);
+      border-radius: 0 14px 14px 0;
+    }
+    .disclosure p:last-child { margin-bottom: 0; }
+    .contact-panel {
+      margin-top: 22px; padding: 28px;
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 18px;
+    }
+    .contact-link { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 4px; }
+    footer { background: var(--nav); border-top: 1px solid var(--line); padding: 30px 0; }
+    .footer-inner {
+      width: min(var(--width), calc(100% - 40px)); margin: auto;
+      display: flex; justify-content: space-between; gap: 22px; flex-wrap: wrap;
+    }
+    .footer-brand { font-weight: 850; letter-spacing: .1em; }
+    .footer-brand span { color: var(--accent); }
+    .footer-copy { color: var(--muted); font-size: .84rem; margin-top: 5px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: .86rem; }
+    .footer-links a:hover { color: var(--text); }
+    @media (max-width: 760px) {
+      .nav { min-height: 66px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .84rem; }
+      .content-grid { grid-template-columns: 1fr; gap: 34px; }
+      aside { position: static; }
+      .hero { padding: 72px 0 56px; }
+      main { padding: 52px 0 68px; }
+    }
+    @media (max-width: 480px) {
+      .container, .nav, .footer-inner { width: min(100% - 30px, var(--width)); }
+      .nav-links a:nth-child(2) { display: none; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="/viumo-site/" aria-label="VIUMO home">VIU<span>MO</span></a>
+      <div class="nav-links">
+        <a href="/viumo-site/">Home</a>
+        <a class="active" href="/viumo-site/about/" aria-current="page">About</a>
+        <a href="/viumo-site/#download">Get VIUMO</a>
+      </div>
+    </nav>
+  </header>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">About VIUMO</div>
+      <h1>Discover. Explore.<br><span class="accent">Experience.</span></h1>
+      <p class="hero-copy">
+        VIUMO is an entertainment discovery and media organisation platform built to make it easier
+        to explore movies and series, keep track of what matters to you, and bring your entertainment
+        experience together in one place.
+      </p>
+      <div class="hero-note">Your everyday entertainment companion.</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="content-grid">
+      <article>
+        <section>
+          <h2>What is VIUMO?</h2>
+          <p>
+            VIUMO brings entertainment discovery, personal media organisation and connected
+            entertainment features into one experience. It helps people explore movies and
+            television series, learn about titles, organise their interests and keep track of
+            their viewing activity.
+          </p>
+          <p>
+            The platform is designed around a simple idea: finding and managing the entertainment
+            you care about should feel clear, convenient and enjoyable. We focus on a straightforward
+            interface, useful features and a product that continues to improve through feedback.
+          </p>
+        </section>
+
+        <section>
+          <h2>More than discovery</h2>
+          <p>
+            VIUMO combines discovery and organisation tools with integrated entertainment
+            functionality. Depending on the title, feature and availability, the experience may
+            include viewing or download options provided through integrations with third-party
+            services.
+          </p>
+          <p>
+            The availability and operation of these features can vary by provider, title and
+            location. Where a third-party service is involved, that service may have its own
+            terms, conditions, content sources and responsibilities.
+          </p>
+        </section>
+
+        <section>
+          <h2>What you can do with VIUMO</h2>
+          <ul class="feature-list">
+            <li>
+              <strong>Discover movies and series</strong>
+              <span>Explore entertainment titles and browse information that helps you decide what to watch.</span>
+            </li>
+            <li>
+              <strong>Organise your interests</strong>
+              <span>Keep a personal list of titles and use available tools to manage your entertainment preferences.</span>
+            </li>
+            <li>
+              <strong>Keep track of your viewing</strong>
+              <span>Use viewing-progress and continue-watching features where supported.</span>
+            </li>
+            <li>
+              <strong>Connect through Rooms</strong>
+              <span>Take part in VIUMO's social viewing experiences and related room features where available.</span>
+            </li>
+            <li>
+              <strong>Use integrated viewing and download features</strong>
+              <span>Access these options where available through the relevant VIUMO feature or third-party integration.</span>
+            </li>
+            <li>
+              <strong>Explore connected experiences</strong>
+              <span>Use features such as VIUMO Cast on supported devices and compatible setups.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Third-party services and content</h2>
+          <p>
+            Some entertainment information, artwork, content-access options or related services
+            available through VIUMO may involve third parties. These parties may provide metadata,
+            technical services or content-access functionality. Their roles are not necessarily
+            the same, and availability and applicable rights or permissions may vary.
+          </p>
+          <p>
+            VIUMO does not claim ownership of third-party content unless that ownership is expressly
+            stated. References to a title, provider or service do not by themselves mean that VIUMO
+            owns or controls that material. Users should also review any applicable third-party
+            terms and notices.
+          </p>
+          <div class="disclosure">
+            <p><strong>Our approach to transparency</strong></p>
+            <p>
+              We aim to identify third-party services where relevant, respond to reports and
+              copyright concerns, and review or restrict integrations when necessary. If you believe
+              material accessible through VIUMO infringes your rights, please use our
+              <a class="contact-link" href="/viumo-site/legal/content-removal/">Content Removal procedure</a>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Entertainment information and TMDB</h2>
+          <p>
+            VIUMO uses The Movie Database (TMDB) for certain movie and television information and
+            artwork. This product uses the TMDB API but is not endorsed or certified by TMDB.
+            TMDB does not operate VIUMO and is not responsible for third-party content-access
+            services that may be available through the platform.
+          </p>
+          <p>
+            For the full notice, please read our
+            <a class="contact-link" href="/viumo-site/legal/attribution/">TMDB Attribution page</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2>Built to keep improving</h2>
+          <p>
+            VIUMO is developed iteratively. Product improvements are guided by practical use,
+            performance, feedback and the needs of the people who use the platform. We value
+            simplicity, reliability, transparency and thoughtful feature development.
+          </p>
+        </section>
+
+        <section class="contact-panel">
+          <h2>Get in touch</h2>
+          <p>
+            Questions, feedback, reports or service-related concerns are welcome. For general
+            enquiries, contact the VIUMO team by email.
+          </p>
+          <p><a class="contact-link" href="mailto:viumoservices@gmail.com">viumoservices@gmail.com</a></p>
+          <p>
+            For copyright-related requests, please follow the dedicated
+            <a class="contact-link" href="/viumo-site/legal/content-removal/">Content Removal procedure</a>
+            so the relevant information can be reviewed.
+          </p>
+        </section>
+      </article>
+
+      <aside>
+        <h3>VIUMO at a glance</h3>
+        <p>
+          An entertainment platform bringing discovery, personal organisation and connected
+          viewing experiences together.
+        </p>
+        <div class="side-links">
+          <a href="/viumo-site/">← Back to VIUMO home</a>
+          <a href="/viumo-site/legal/terms/">Terms of Service</a>
+          <a href="/viumo-site/legal/privacy/">Privacy Policy</a>
+          <a href="/viumo-site/legal/copyright/">Copyright &amp; Content Policy</a>
+          <a href="/viumo-site/legal/content-removal/">Content Removal</a>
+          <a href="/viumo-site/legal/refunds/">Refunds &amp; Cancellations</a>
+          <a href="/viumo-site/legal/attribution/">TMDB Attribution</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">VIU<span>MO</span></div>
+        <div class="footer-copy">© 2026 VIUMO. All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/viumo-site/">Home</a>
+        <a href="/viumo-site/about/">About</a>
+        <a href="/viumo-site/legal/terms/">Terms</a>
+        <a href="/viumo-site/legal/privacy/">Privacy</a>
+        <a href="/viumo-site/legal/copyright/">Copyright</a>
+        <a href="/viumo-site/legal/content-removal/">Content Removal</a>
+        <a href="/viumo-site/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
